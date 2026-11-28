@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}
+{% for title,rows in [('Favourites',favs),('Wishlist',wish)] %}<h4>{{ title }}</h4><div class="mb-3">{% for d in rows %}<a class="chip" href="/destination/{{ d.id }}">{{ d.name }}</a>{% else %}<span class="text-muted">Nothing saved yet. Open a destination and tap {{ title }}.</span>{% endfor %}</div>{% endfor %}
+<h4>Saved trip plans</h4><ul>{% for p in plans %}<li>{{ p.name }} · {{ p.days }} days · {{ p.people }} travellers · ₹{{ '{:,}'.format(p.cost) }}</li>{% else %}<li>No plans yet. Try the <a href="/planner">trip planner</a>.</li>{% endfor %}</ul>{% endblock %}

@@ -1,0 +1,3 @@
+<div class="col-md-6 col-lg-4"><a href="/destination/{{ d.id }}" class="text-decoration-none text-reset"><div class="card dcard h-100">
+<div class="ph">{{ d.name }}</div><div class="card-body"><div class="text-muted small">{{ d.state }} · {{ d.category }}</div>
+<div class="mt-1">{% if d['rating'] %}★ {{ d['rating'] }} ({{ d['n'] }}){% else %}No reviews yet{% endif %} · ₹{{ d.budget }}/day</div></div></div></a></div>

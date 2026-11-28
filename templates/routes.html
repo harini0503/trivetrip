@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h2>Route between destinations</h2>
+<div class="row g-2 mb-3"><div class="col-md-5"><select id="from" class="form-select">{% for d in dests %}<option data-lat="{{ d.lat }}" data-lon="{{ d.lon }}">{{ d.name }}</option>{% endfor %}</select></div>
+<div class="col-md-5"><select id="to" class="form-select">{% for d in dests %}<option data-lat="{{ d.lat }}" data-lon="{{ d.lon }}" {{ 'selected' if loop.index==2 }}>{{ d.name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><button id="go" class="btn btn-sky w-100">Show route</button></div></div><p id="out"></p><div id="rmap"></div>{% endblock %}

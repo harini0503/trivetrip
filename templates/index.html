@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero text-center rounded-5 mb-4"><div class="container"><h1>Explore Incredible India</h1>
+<p class="lead">Discover Places. Experience Cultures. Explore India.</p>
+<form action="/explore" class="d-flex gap-2 justify-content-center mx-auto" style="max-width:560px"><input name="q" class="form-control rounded-pill" placeholder="Search a place, city or state" aria-label="Search"><button class="btn btn-sky">Search</button></form>
+<a href="/explore" class="btn btn-sky mt-3">Explore India</a></div></section>
+<h4>Browse by category</h4><div class="mb-4">{% for c in cats %}<a class="chip" href="/explore?cat={{ c }}">{{ c }}</a>{% endfor %}</div>
+<h4>Top-rated &amp; popular destinations</h4><div class="row g-3 mb-4">{% for d in top %}{% include "_card.html" %}{% endfor %}</div>
+{% if recent %}<h4>Recently viewed</h4><div class="mb-4">{% for d in recent %}<a class="chip" href="/destination/{{ d.id }}">{{ d.name }}</a>{% endfor %}</div>{% endif %}{% endblock %}

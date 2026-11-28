@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="ph rounded-4 mb-3" style="height:200px;font-size:2rem">{{ d.name }}</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><div><h2 class="mb-0">{{ d.name }}</h2><span class="text-muted">{{ d.state }} · {{ d.category }} · {% if d['rating'] %}★ {{ d['rating'] }}{% else %}Not rated{% endif %}</span></div>
+<div class="d-flex gap-2">{% for k,l in [('fav','Favourite'),('wish','Wishlist')] %}<form method="post" action="/toggle/{{ d.id }}/{{ k }}"><button class="btn btn-sm {{ 'btn-sky' if k in saved else 'btn-outline-primary' }}">{{ l }}{{ ' ✓' if k in saved }}</button></form>{% endfor %}<a class="btn btn-sm btn-sky" href="/planner">Plan trip</a></div></div>
+<div class="row g-4"><div class="col-lg-7">
+<h5>History</h5><p>{{ d.history }}</p><h5>Attractions</h5><ul>{% for a in d.attractions.split(';') %}<li>{{ a }}</li>{% endfor %}</ul>
+<h5>Culture</h5><p>{{ d.culture }}</p><h5>Famous food</h5><p>{{ d.food.replace(';', ', ') }}</p>
+<h5>Nearby</h5><p>{{ d.nearby.replace(';', ', ') }}</p><h5>Travel tips</h5><p>{{ d.tips }}</p></div>
+<div class="col-lg-5"><div class="box mb-3"><b>Best time:</b> {{ d.season }}<br><b>Average temperature:</b> {{ d.temp }}<br><b>Entry fee:</b> {{ '₹%d'|format(d.fee) if d.fee else 'Free / varies by site' }}<br><b>Budget:</b> about ₹{{ d.budget }} per person per day<br><b>Stay:</b> {{ d.stay }}</div>
+<div class="box mb-3" id="weather" data-id="{{ d.id }}">Loading live weather…</div>
+<div id="map" data-lat="{{ d.lat }}" data-lon="{{ d.lon }}" data-name="{{ d.name }}"></div></div></div>
+<hr><h4>Reviews</h4>
+{% if session.uid %}<form method="post" action="/destination/{{ d.id }}/review" class="box mb-3"><select name="rating" class="form-select mb-2" style="max-width:140px">{% for i in [5,4,3,2,1] %}<option value="{{ i }}">{{ i }} stars</option>{% endfor %}</select><textarea name="text" class="form-control mb-2" placeholder="Share your experience"></textarea><button class="btn btn-sky">Post review</button></form>{% else %}<p><a href="/auth/login">Log in</a> to review this place.</p>{% endif %}
+{% for r in revs %}<div class="box mb-2"><b>{{ r.name }}</b> ★{{ r.rating }}<br>{{ r.text }}</div>{% else %}<p>No reviews yet. Be the first.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<form method="post" class="box mx-auto" style="max-width:400px"><h3>{{ 'Create account' if mode=='register' else 'Log in' }}</h3>
+{% if mode=='register' %}<input name="name" class="form-control mb-2" placeholder="Name" required>{% endif %}
+<input name="email" type="email" class="form-control mb-2" placeholder="Email" required><input name="pw" type="password" class="form-control mb-3" placeholder="Password (6+ characters)" required>
+<button class="btn btn-sky w-100">{{ 'Sign up' if mode=='register' else 'Log in' }}</button></form>{% endblock %}

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h2>Food &amp; culture</h2><div class="row g-3">
+{% for d in rows %}<div class="col-md-6"><div class="box h-100"><a href="/destination/{{ d.id }}"><b>{{ d.name }}</b></a>, {{ d.state }}<p class="mb-1 mt-2"><b>Try:</b> {{ d.food.replace(';', ', ') }}</p><p class="mb-0">{{ d.culture }}</p></div></div>{% endfor %}</div>{% endblock %}

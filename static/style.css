@@ -1,0 +1,13 @@
+:root{--sky:#0ea5e9;--deep:#075985;--mist:#f0f9ff;--ink:#0c2a3d}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#fff}
+.navbar{background:#fff;box-shadow:0 2px 14px #0ea5e91a}.brand{font-weight:700;color:var(--deep)!important}
+.hero{background:linear-gradient(135deg,#bae6fd,#e0f2fe 60%,#fff);padding:96px 0 72px;border-radius:0 0 40px 40px}
+.hero h1{font-weight:700;font-size:clamp(2rem,5vw,3.6rem);color:var(--deep);animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
+.btn-sky{background:var(--sky);color:#fff;border-radius:30px;padding:.55rem 1.4rem}.btn-sky:hover{background:var(--deep);color:#fff}
+.dcard{border:0;border-radius:20px;box-shadow:0 6px 22px #0c2a3d14;overflow:hidden;transition:transform .2s}.dcard:hover{transform:translateY(-4px)}
+.ph{height:150px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:600;background:linear-gradient(160deg,var(--sky),var(--deep))}
+.chip{background:var(--mist);color:var(--deep);border-radius:20px;padding:.3rem .9rem;text-decoration:none;display:inline-block;margin:.2rem}
+.chip:hover{background:var(--sky);color:#fff}.box{background:var(--mist);border-radius:18px;padding:18px}
+#map,#rmap{height:340px;border-radius:18px}a:focus-visible,button:focus-visible{outline:3px solid var(--sky)}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<form class="row g-2 box mb-4"><div class="col-md"><input name="q" value="{{ f.q }}" class="form-control" placeholder="Name or state"></div>
+<div class="col-md"><select name="state" class="form-select"><option value="">All states</option>{% for s in states %}<option {{ 'selected' if f.state==s }}>{{ s }}</option>{% endfor %}</select></div>
+<div class="col-md"><select name="cat" class="form-select"><option value="">All categories</option>{% for c in cats %}<option {{ 'selected' if f.cat==c }}>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md"><input name="season" value="{{ f.season }}" class="form-control" placeholder="Month e.g. Oct"></div>
+<div class="col-md"><input name="budget" type="number" value="{{ f.budget }}" class="form-control" placeholder="Max ₹/day"></div>
+<div class="col-auto"><button class="btn btn-sky">Filter</button></div></form>
+<div class="row g-3">{% for d in rows %}{% include "_card.html" %}{% else %}<p>No places match these filters. Try removing one.</p>{% endfor %}</div>{% endblock %}
